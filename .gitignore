@@ -54,6 +54,8 @@ Thumbs.db
 !.agents/skills/ticket-validate/**
 !.agents/skills/ticket-review/
 !.agents/skills/ticket-review/**
+!.agents/skills/speckit-*/
+!.agents/skills/speckit-*/**
 
 # Local ticket workflow artifacts
 .work/
@@ -62,4 +64,9 @@ Thumbs.db
 .codex/
 .archify/
 docs/verification/
+
+# Local Python/tool state; Spec Kit source and durable specs remain tracked.
+**/__pycache__/
+**/*.pyc
+.venv/
 
