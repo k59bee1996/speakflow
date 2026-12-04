@@ -9,7 +9,9 @@ Read the canonical `.agents/skills/ticket/SKILL.md` for selection, mode gates, r
 
 Inputs: authorized plan, `.work/<KEY>/02-implementation.md`, `.work/<KEY>/03-validation.md`, context repo/base SHA/branch/worktree, full current diff including staged, unstaged and untracked ticket files, and applicable repository rules. Inspect the entire change against acceptance criteria and authorized scope, independently of implementation claims.
 
-Output: `.work/<KEY>/04-review.md`. Record scope and identities, correctness/security/secrets/regression/performance/maintainability/architecture assessment, findings with exact `[CRITICAL]`, `[MAJOR]` or `[MINOR]` tags and file/line evidence, each fix, current validation status, explicit verdict and unresolved issues. If no findings, say so with the inspected scope; never invent findings.
+Read [Spec Kit mapping](../ticket/references/speckit.md) and, in AISO, [AISO authority](../ticket/references/aiso.md). Inspect the sole native spec/plan/tasks and approved work package, not only the link record `01-plan.md`. Check source/checkpoint binding, branch independence, retained human/reviewer gates and that Converge did not redefine scope. Converge is not full-diff review; self-review is not Human PR approval.
+
+Output: `.work/<KEY>/04-review.md`. Record native paths, scope/identities, correctness/security/secrets/regression/performance/maintainability/architecture assessment, evidenced `[CRITICAL]`, `[MAJOR]` or `[MINOR]` findings/fixes, validation, explicit verdict and unresolved issues. If no findings, say so with inspected scope. Update checkpoint with reviewed source state/remaining work.
 
 Fix every CRITICAL/MAJOR finding within authorized scope and trivial in-scope MINOR findings. If a blocking fix needs new product/architecture decisions, dependencies or expanded scope, stop and return the evidence for plan revision. Report remaining nonblocking MINOR recommendations.
 

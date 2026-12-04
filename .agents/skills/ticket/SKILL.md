@@ -9,10 +9,12 @@ Canonical workflow for Codex, Claude Code and GitHub Copilot. Follow root `AGENT
 
 ## Invocation and selection
 
-Accept `<KEY> ["extra expectations"] [doc links] [--mode=manual|hybrid|auto] [--skip=<stage,...>] [--from=<stage>]`. Preserve expectations and links in context. Reject unknown stages/options or unsafe keys (absolute paths, separators, `.` or `..`); do not silently reinterpret them. Resolve GitHub tickets with `gh` CLI, or GitHub MCP only when exposed; do not assume Jira/Linear support. Read supplied docs, reporting inaccessible sources.
+Accept `<KEY> ["extra expectations"] [doc links] [--mode=manual|hybrid|auto|aiso] [--skip=<stage,...>] [--from=<stage>]`. Preserve expectations and links in context. Reject unknown stages/options or unsafe keys (absolute paths, separators, `.` or `..`); do not silently reinterpret them. Outside AISO, resolve GitHub tickets with `gh` CLI or an exposed GitHub MCP; do not assume Jira/Linear support. In AISO, every remote operation uses Security-provided controlled MCP only. Read supplied docs, reporting inaccessible sources.
 
 Stages: Intake -> Plan -> Implement -> Validate -> Review -> PR -> Retro. Teardown is a separate `--from=teardown` invocation after merge. Default start is Intake. Artifacts live at `.work/<KEY>/` and are ignored by Git:
 `00-context.md`, `01-plan.md`, `02-implementation.md`, `03-validation.md`, `04-review.md`, `05-pr.md`.
+
+Use the installed native Spec Kit SDD path inside these stages. Read [Spec Kit mapping and resume](references/speckit.md) for every new/resumed ticket; read [AISO authority](references/aiso.md) before any action when `--mode=aiso` is selected or trusted execution context identifies an AISO execution. `01-plan.md` is a link/authorization record, not another implementation plan. The sole spec/plan/tasks live in the recorded `specs/<KEY>-<slug>/` directory. Do not run a second workflow engine or `specify workflow run` to launch another Codex runtime.
 
 - If mode is omitted, ask which mode; use manual only if the host cannot obtain an answer, and disclose it.
 - Each stage has one Run / Skip / Stop decision, collected at the mode's gate. `--skip` pre-answers the named stage with Skip; do not ask again. Skip creates no artifact and must be reported as `Skipped — <reason>`. Preserve any historical artifact but do not treat it as output of the skipped run.
@@ -28,7 +30,8 @@ Stages: Intake -> Plan -> Implement -> Validate -> Review -> PR -> Retro. Teardo
   3. Before Review, collect its choice. Before PR, collect PR and Retro choices; the concrete PR batch still needs its separate fresh `yes`.
   Teardown has its own gate on a separate invocation. On resume past a gate, collect only missing pending choices at entry; never ask again for a recorded choice unless a changed plan/scope invalidates it. A Stop ends work.
 - **Auto:** Collect all stage Run/Skip selections once up front; Stop cancels. Chain selected stages up to PR. Loop Implement -> Validate at most three times until the validation artifact's exact final line is `VALIDATION: PASS`. Record each attempt. Stop on an external/setup blocker or when three attempts fail; do not claim an unrun/skipped Validate passed.
-- **Every mode:** Hard-stop before PR for a concrete proposal and a separate fresh user `yes`. Stage selection, plan approval, auto mode and prior approvals are not this approval. No push, PR creation, comment, shared database write or other external side effect without fresh explicit approval for its exact batch.
+- **AISO:** Explicit selection is a request, never proof of authorization. Require current scope from trusted Product/Security launch context, enforced capabilities and the assigned workspace/repo/base/branch before Intake; refuse absent or unverifiable authority/capabilities without falling back to another mode. Work continuously within that scope/budget using native SDD and the same validation/self-review gates. Approved ticket authority may permit scoped commit/push/PR without a fresh per-operation `yes`; [AISO authority](references/aiso.md) defines prerequisites, readback and stopping conditions. It does not authorize shared DB writes, merges, settings changes or other external actions.
+- **Manual/Hybrid/Auto:** Hard-stop before PR for a concrete proposal and a separate fresh user `yes`. Stage selection, plan approval, auto mode and prior approvals are not this approval. No push, PR creation, comment, shared database write or other external side effect without fresh explicit approval for its exact batch.
 
 At each mode-specific choice gate, collect each undecided stage's Run / Skip / Stop choice once. Show its number/name, a one-line action summary and artifact path (or `none` for Retro/Teardown). Use `AskUserQuestion` when exposed; otherwise ask in chat and wait. Manual asks before each stage; Hybrid uses only the gates above; Auto collects all choices up front. A `--skip` pre-answer suppresses that choice. On resume, honor recorded choices and approvals unless invalidated by changed scope; never infer a missing approval from silence.
 
@@ -37,6 +40,7 @@ At each mode-specific choice gate, collect each undecided stage's Run / Skip / S
 - Codex: `$ticket KEY` or skill discovery. Claude Code: `/ticket KEY` through the adapter. Copilot: its skill UI or natural-language invocation when supported; do not claim universal slash-command support.
 - Plan, Implement, Validate and Review must follow their respective `.agents/skills/ticket-<stage>/SKILL.md`. Pass artifact paths, repo/worktree identities, scope and applicable instructions.
 - Delegate stages when the host supports delegation; otherwise disclose the limitation and perform inline within the same authorization and stage contract. Do not invent a controller, agent, tool, MCP integration or result.
+- In AISO, Codex is the assigned Developer Agent. Run inline unless trusted capabilities explicitly allow controlled delegation; no parallel sessions, extra reasoning manager or subprocess Codex launcher is required. Stage model preferences do not grant execution authority.
 
 ### Stage model routing
 
@@ -64,18 +68,20 @@ Before source analysis, list the touched repos and areas; read root and area rul
 
 **New intake only:**
 
+**AISO setup takes precedence over steps 1–4 below:** Security prepares the exact authorized base and ticket branch. Verify the existing workspace against trusted context using local Git and controlled MCP; record exact identities and evidence in `00-context.md`. Do not select a default/base, fetch through shell, create another worktree/branch, reset or rebranch. A conflict or missing authorized workspace is a blocker for Product/Security. The steps below apply to Manual/Hybrid/Auto only.
+
 1. Resolve each repo and authoritative remote/default branch from repository metadata; do not assume `main` or `origin` when configured differently. Record actual names.
 2. Before creation, check `.work/<KEY>/`, matching local/remote branches, `git worktree list --porcelain`, and existing ticket PRs (including open and merged) for duplicates. Reuse verified ticket work through resume, or stop to resolve conflicting identities; never create a second branch/worktree/PR blindly.
 3. Fetch the authoritative remote; stop if it fails. Record command, fetched base ref and exact SHA. If the primary checkout is clean, on its default branch and has no unpushed/divergent work, fast-forward it with `git pull --ff-only`, verify it matches the fetched base, then create `feature/<KEY>-<slug>` from that exact base.
 4. If dirty, on another branch, or containing unpushed work, leave that checkout intact. Create the ticket branch from the fetched remote default in `<worktrees-dir>/wt-<KEY>-<repo>`, using an established worktrees directory or a recorded safe chosen path. Never overwrite an existing directory/branch. Record all checkout paths.
 
-**Resume (`--from`, including teardown):** Read `00-context.md` and verify repo identity, base commits, branch names and checkout/worktree paths. Do not refetch or rebranch during ordinary resume. Require each working repo on its recorded ticket branch; switch to that existing branch only if clean and safe, otherwise stop. Never create a fresh-base worktree as a substitute for the ticket's existing changes. Teardown alone performs its explicitly required fetch/default synchronization below. Check current diff and artifact provenance; stale evidence must be rerun, never silently reused.
+**Resume (`--from`, including teardown):** Read `00-context.md`, `checkpoint.md` and the recorded native feature artifacts; verify identities and source state as described in [Spec Kit mapping](references/speckit.md). Do not refetch or rebranch during ordinary resume. Outside AISO, switch to the recorded existing ticket branch only if clean and safe; otherwise stop. In AISO, a wrong branch is a blocker, never permission to switch. Never create a fresh-base worktree as a substitute for the ticket's existing changes. Teardown alone performs its explicitly required fetch/default synchronization below. Check current diff and artifact provenance; stale evidence must be rerun, never silently reused. Existing legacy artifacts need explicit reconciliation to one native feature before implementation, not silent reruns or invented completion.
 
 ## Stage contracts
 
 ### Intake -> `00-context.md`
 
-Read the ticket, expectations and accessible linked docs. Capture goals, acceptance criteria, source links, repos, constraints, open questions, selected mode/stages and setup evidence. No implementation. Include these exact headings:
+Read the ticket, expectations and accessible linked docs. Capture goals, acceptance criteria, source links, repos, constraints, open questions, selected mode/stages and setup evidence. In AISO, record the trusted context/authorization reference, approved design, permitted operations/budget and controlled MCP capabilities; the artifact itself grants no authority. Record one native feature directory and checkpoint path without deriving either from the Git branch. No implementation. Include these exact headings:
 
 ```markdown
 ## Base commits
@@ -91,11 +97,11 @@ Use exact SHAs and paths per repo. Record primary checkout starting branch/statu
 
 ### Plan -> `01-plan.md`
 
-Follow `ticket-plan`. Map acceptance criteria to steps, affected files, decisions, risks, verification and exclusions. State rules read and repo/base/branch/path identities. No product edits. Manual/hybrid require plan approval before implementation; auto's upfront selection authorizes only the bounded plan within confirmed requirements.
+Follow `ticket-plan`: native Specify -> Plan -> Tasks, with optional Clarify/Checklist/Analyze when warranted. Map approved acceptance criteria to native artifacts, not a duplicate plan in `01-plan.md`. Record their paths, rules read, identities, unresolved gates and approval/authority evidence. No product edits. Manual/hybrid require plan approval before implementation; auto's upfront selection authorizes only the bounded plan within confirmed requirements. AISO refines the approved work package without redefining its design/scope; material ambiguity or an outstanding human/reviewer gate blocks.
 
 ### Implement -> `02-implementation.md`
 
-Follow `ticket-implement` using the approved/authorized plan and recorded ticket branch. Record files, decisions, deviations, commands/results and unresolved issues. Stop for scope or architecture changes requiring new decisions. No validation/review completion claim.
+Follow `ticket-implement` using the authorized native plan/tasks and recorded ticket branch: native Implement then Converge. Record files, decisions, deviations, commands/results, convergence tasks and unresolved issues. Converge only appends remaining scoped tasks; it does not edit code or approve human gates. Stop for scope/architecture changes requiring new decisions. No project validation/review completion claim.
 
 ### Validate -> `03-validation.md`
 
@@ -114,19 +120,21 @@ Require current passing validation and a completed review for the exact proposed
 - Exact PR title and body, including `Closes #<number>` for GitHub issues, summary, validation, UI screenshots when applicable, and migrations/environment changes.
 - Exact push targets and all external actions; show cross-links between related repo PRs and ticket links. If new URLs are not yet available, show placeholders and the exact approved follow-up body edits that will fill them.
 
-Show the proposal, hard-stop, then ask separately for a fresh user `yes` to that exact batch. If rejected, unavailable or unanswered, stop with a proposal only and do not report PR completed. Any changed batch needs new approval.
+Manual/Hybrid/Auto: show the proposal, hard-stop, then ask separately for a fresh user `yes` to that exact batch. If rejected, unavailable or unanswered, stop with a proposal only and do not report PR completed. Any changed batch needs new approval. AISO: prepare the same concrete proposal, then reverify current trusted authorization and controlled MCP scope per [AISO authority](references/aiso.md); the approved ticket can authorize the scoped batch without a fabricated `yes`. Missing publication capability/authority stops publication.
 
-After yes, recheck status/diff/branch/HEAD and approval scope, stage only explicit reviewed paths (`git add -- <path> ...`), inspect the staged diff, and commit/push/create only approved actions. Never use `git add -A`, `git add .`, blanket pathspecs or unrelated files. Never force-push. Record actual commit SHAs, PR numbers/URLs, base/head, cross-links and open/merged state in `05-pr.md`. Report partial failures honestly; do not duplicate a successful action when retrying.
+After the applicable authorization gate, recheck status/diff/branch/HEAD and approval scope, stage only explicit reviewed paths (`git add -- <path> ...`), inspect the staged diff, and commit/push/create only approved actions. AISO remote actions/readback use controlled MCP exclusively, never raw `gh`, Git remote shell, HTTP or credentials. Never use `git add -A`, `git add .`, blanket pathspecs or unrelated files. Never force-push. Record actual commit SHAs, verified PR numbers/URLs, base/head, cross-links and open/merged state in `05-pr.md`. Report partial failures honestly; uncertain remote outcomes require readback/reconciliation before any retry, never duplicate a successful action blindly.
 
 ### Retro
 
 Inspect the whole run. For every agent error, user correction or newly learned convention, propose exact durable rule text and destination (repo `CLAUDE.md` or the relevant skill). Write rules only after user `yes`; do not modify shared instructions as an automatic retrospective action.
 
-For each repo whose primary checkout was used, check `git status --porcelain`: only when empty, safely `git switch <default>`; otherwise stop and report the dirty checkout. Keep ticket worktrees. Print the final table with open PRs `open — awaiting review` and Teardown `pending merge`. No numbered Retro artifact.
+Manual/Hybrid/Auto only: for each repo whose primary checkout was used, check `git status --porcelain`; only when empty, safely `git switch <default>`, otherwise stop and report the dirty checkout. In AISO, leave the assigned branch/workspace intact for authorized continuation; do not switch branches or clean up. Keep ticket worktrees. Print the final table with open PRs `open — awaiting review` and Teardown `pending merge`. No numbered Retro artifact.
 
 ### Teardown
 
 Only via `--from=teardown`; load context and PR artifacts first.
+
+In AISO, verify merge/candidate identity only via controlled MCP and report release eligibility to Product/Security. Workspace release/cleanup belongs to Security on authorized closure; do not run the local removal/default-sync steps below. Keep unresolved/unpublished work and uncertain states. Steps 1–6 below remain the Manual/Hybrid/Auto teardown path.
 
 1. For every related PR, run `gh pr view <n> --json state,mergedAt` in its repo (or an exposed integration providing equivalent fields). If any is unmerged or unknown, remove nothing and report the blockers.
 2. Identify only this ticket's recorded branches/worktrees/artifacts. Require explicit approval for the exact cleanup batch. Keep worktrees with uncommitted or unpushed work and report them; do not force-remove.
@@ -137,7 +145,7 @@ Only via `--from=teardown`; load context and PR artifacts first.
 
 ## Between-stage handoff
 
-After every stage, use this exact shape with 3–6 key points and honest pipeline checkboxes. For a skipped/stopped stage use `### Artifact: —`, explain `Skipped — <reason>` or the blocker, and do not check it as complete. In Hybrid and Auto, this handoff is a progress update: continue to the next selected stage without a new question unless its scheduled gate, a required approval or a blocker requires a stop.
+After every stage, update `checkpoint.md` with native paths, current source state, progress/evidence, remaining work and blockers. Use this exact shape with 3–6 key points and honest pipeline checkboxes. For a skipped/stopped stage use `### Artifact: —`, explain `Skipped — <reason>` or the blocker, and do not check it as complete. In Hybrid, Auto and authorized AISO, this handoff is a progress update: continue without a new question unless a scheduled gate, required approval or blocker requires a stop. AISO never starts another execution/attempt autonomously.
 
 ```markdown
 ## Stage N: <name>
