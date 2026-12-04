@@ -22,12 +22,14 @@ No extensions/presets are installed; Codex events are disabled (`--events false`
 
 See [artifact/resume mapping](../.agents/skills/ticket/references/speckit.md) and [AISO authority](../.agents/skills/ticket/references/aiso.md). Keep `.work/`, `.specify/feature.json`, bytecode, dependencies, credentials and logs untracked; durable `specs/` artifacts are reviewed Git content. AISO admission/enforcement remain external and blocked without actual trusted capabilities.
 
+All ticket helper calls use the project's [guarded runner](../.agents/skills/ticket/scripts/run_speckit.py), replacing bare helper commands in the upstream skills. Run its `--feature-dir specs/<KEY>-<slug> check` before any native skill writes, then dispatch `setup_plan`, `setup_tasks`, `resolve_template` or `check_prerequisites` through the same runner. It rejects conflicting persisted/inherited pointers, unsafe paths and symlink/junction redirection before invoking unchanged native code. It is a project state guard, not Security authorization/enforcement. Full commands and reconciliation rules are in the mapping above.
+
 ## Reproducible checks
 
 ```text
 python -m unittest discover -s .specify/tests -v
 ```
 
-Tests create disposable repos and call real native helpers for templates, missing prerequisites, branch preservation and same-feature resume without plan overwrite; they also verify scaffold hashes. They do not call providers, controlled MCP, GitHub writes, Ubuntu VM or production. Separately forward-test skill admission/approval/refusal decisions; project instructions are not Security enforcement.
+Tests create disposable repos and exercise the guarded project entry plus real native helpers for templates, prerequisites, branch preservation and same-feature resume; they verify conflicting/unsafe state is rejected without mutation and scaffold hashes remain unchanged. Raw-native tests also document upstream behavior independently of the project guard. Tests do not call providers, controlled MCP, GitHub writes, Ubuntu VM or production. Separately forward-test skill admission/approval/refusal decisions; project instructions are not Security enforcement.
 
 Backend checks remain, from `backend/`: restore, Release build `--no-restore`, test `--no-build`, plus `git diff --check`, preserving raw counts/exit codes. Frontend/UI/SQL/live-AI checks apply when scoped. Missing VM/tool/remote capabilities remain blocked; mocks cannot become live acceptance evidence.

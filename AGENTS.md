@@ -51,7 +51,7 @@ If you later need to edit a file in an area you did not list, read that area's r
 
 - One branch per GitHub issue; reference the issue in the PR (`Closes #<number>`).
 - Never commit secrets: connection strings, API keys, passwords.
-- Keep changes inside issue scope; list other findings. Development tickets enter through `$ticket` (`.agents/skills/ticket/SKILL.md`); its authority/gates also apply when native Spec Kit skills are invoked directly.
+- Keep changes inside issue scope; list other findings. Tickets enter through `$ticket` (`.agents/skills/ticket/SKILL.md`); its gates and guarded native-helper entrypoint apply even to direct Spec Kit skill invocation.
 
 ## Commit and pull request conventions
 
