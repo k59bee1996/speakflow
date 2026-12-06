@@ -6,20 +6,56 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Speakflow.Api.Health;
 using Speakflow.Api.Auth;
 using Speakflow.Api.Features;
+using Speakflow.Api.Content;
 using Speakflow.Data;
 using Microsoft.AspNetCore.DataProtection;
 
-var builder = WebApplication.CreateBuilder(args);
+string? invocationDirectory = null;
+if (args is ["--speakflow-invocation-directory", var directory, ..])
+{
+    invocationDirectory = directory;
+    args = args[2..];
+}
+
+var command = args.FirstOrDefault();
+ValidatedContentSet? seedContent = null;
+if (command is "validate-content" or "seed-content")
+{
+    if (!ContentCommand.TryValidate(args, Console.Out, Console.Error, out var content, invocationDirectory))
+    {
+        Environment.ExitCode = 1;
+        return;
+    }
+    if (command == "validate-content")
+        return;
+    seedContent = content;
+}
+
+var builder = WebApplication.CreateBuilder(seedContent is null ? args : []);
 var connectionString = builder.Configuration.GetConnectionString("Speakflow");
 
 if (string.IsNullOrWhiteSpace(connectionString))
 {
+    if (seedContent is not null)
+    {
+        Console.Error.WriteLine(ContentCommand.MissingConnection);
+        Environment.ExitCode = 1;
+        return;
+    }
     throw new InvalidOperationException(
         "Configure ConnectionStrings:Speakflow with user-secrets locally or ConnectionStrings__Speakflow in the environment.");
 }
 
 builder.Services.AddDbContext<SpeakflowDbContext>(options => options.UseSqlServer(connectionString,
     sql => sql.EnableRetryOnFailure()));
+if (seedContent is not null)
+{
+    builder.Logging.ClearProviders();
+    await using var seedApp = builder.Build();
+    Environment.ExitCode = await ContentCommand.SeedAsync(seedApp.Services, seedContent, Console.Out, Console.Error);
+    return;
+}
+
 builder.Services.AddSpeakflowAuth();
 builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
 {
@@ -81,6 +117,7 @@ app.MapOwnedDataEndpoints();
 app.MapCardEndpoints();
 app.MapNoteEndpoints();
 app.MapProfileEndpoints();
+app.MapLessonEndpoints();
 
 app.MapHealthChecks("/health", new HealthCheckOptions
 {

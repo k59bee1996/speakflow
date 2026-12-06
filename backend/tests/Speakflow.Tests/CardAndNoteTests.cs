@@ -90,6 +90,48 @@ public sealed class CardAndNoteTests
     }
 
     [TestMethod]
+    public async Task ExistingCardOperationsKeepExactJsonShapeAndKeepLegacyFrontAndSeedKey()
+    {
+        using var factory = new ApiFactory();
+        await factory.InitializeAsync();
+        using var client = factory.NewClient();
+        await AuthTests.Login(client);
+        await using var scope = factory.Services.CreateAsyncScope();
+        var db = scope.ServiceProvider.GetRequiredService<SpeakflowDbContext>();
+        var today = DateOnly.FromDateTime(factory.Clock.Now.UtcDateTime);
+        var existing = new Card
+        {
+            Id = Guid.NewGuid(), UserId = factory.UserA, Front = "Legacy front", Back = "Legacy back",
+            SeedKey = "legacy-key", FrontEn = "New field", FrontVi = "New field", SourceKey = "provenance",
+            SourceType = "manual", IsNew = false, Due = today, CreatedAt = factory.Clock.Now,
+        };
+        db.Cards.Add(existing);
+        await db.SaveChangesAsync();
+
+        var list = await Json(await client.GetAsync("/api/cards"));
+        var detail = await Json(await client.GetAsync($"/api/cards/{existing.Id}"));
+        var queue = await Json(await client.GetAsync($"/api/cards/queue?today={today:yyyy-MM-dd}"));
+        var created = await Json(await client.PostAsJsonAsync("/api/cards", new { front = "Created front", back = "Created back", today }),
+            HttpStatusCode.Created);
+        var graded = await Json(await client.PostAsJsonAsync($"/api/cards/{existing.Id}/grade",
+            new { grade = 3, today, expected_reps = 0, expected_lapses = 0 }));
+
+        string[] expected = ["id", "user_id", "front", "back", "note", "week", "seed_key", "due", "interval_days",
+            "ease", "reps", "lapses", "is_new", "is_deleted", "created_at"];
+        foreach (var card in new[] { list[0], detail, queue[0], created, graded })
+            CollectionAssert.AreEquivalent(expected, card.EnumerateObject().Select(property => property.Name).ToArray());
+
+        foreach (var card in new[] { list[0], detail, queue[0], graded })
+        {
+            Assert.AreEqual("Legacy front", card.GetProperty("front").GetString());
+            Assert.AreEqual("legacy-key", card.GetProperty("seed_key").GetString());
+        }
+        Assert.AreEqual("Created front", created.GetProperty("front").GetString());
+        Assert.AreEqual(JsonValueKind.Null, created.GetProperty("seed_key").ValueKind);
+        Assert.AreEqual(existing.Id, (await db.Reviews.AsNoTracking().SingleAsync()).CardId);
+    }
+
+    [TestMethod]
     public async Task ResetClearsOnlyCurrentUserLearningDataAndKeepsOtherAccountAndSession()
     {
         using var factory = new ApiFactory(); await factory.InitializeAsync(); using var a = factory.NewClient(); using var b = factory.NewClient();
@@ -100,7 +142,12 @@ public sealed class CardAndNoteTests
         foreach (var p in await db.Profiles.ToListAsync()) p.Mode = "60";
         await db.SaveChangesAsync();
         var today = DateOnly.FromDateTime(factory.Clock.Now.UtcDateTime);
+        db.UserFacts.AddRange(new UserFact { UserId = factory.UserA, Key = "company", Value = "Own fact" },
+            new UserFact { UserId = factory.UserB, Key = "company", Value = "Other fact" });
+        await db.SaveChangesAsync();
         Assert.AreEqual(HttpStatusCode.NoContent, (await a.DeleteAsync($"/api/data?today={today:yyyy-MM-dd}")).StatusCode);
+        Assert.AreEqual("Own fact", await db.UserFacts.Where(fact => fact.UserId == factory.UserA).Select(fact => fact.Value).SingleAsync());
+        Assert.AreEqual("Other fact", await db.UserFacts.Where(fact => fact.UserId == factory.UserB).Select(fact => fact.Value).SingleAsync());
         db.ChangeTracker.Clear();
         Assert.AreEqual(0, await db.Cards.IgnoreQueryFilters().CountAsync(c => c.UserId == factory.UserA));
         Assert.AreEqual(1, await db.Cards.CountAsync(c => c.UserId == factory.UserB));

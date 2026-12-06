@@ -1,0 +1,115 @@
+{
+  "number": 1,
+  "stage": 1,
+  "title": "Introduce Yourself",
+  "goal": "Có thể tự giới thiệu bản thân bằng 4–6 câu tiếng Anh đơn giản mà không cần đọc toàn bộ câu mẫu.",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "Hi, my **name** is Alex.",
+      "note": "Xin chào, tôi tên là Alex. Dùng My name is… để giới thiệu tên."
+    },
+    {
+      "text": "Nice to **meet** you.",
+      "note": "Rất vui được gặp bạn. Lời chào lịch sự khi gặp người mới."
+    },
+    {
+      "text": "I **live** in Vietnam.",
+      "note": "Tôi sống ở Việt Nam. I live in + nơi sinh sống."
+    },
+    {
+      "text": "I **work** in an office.",
+      "note": "Tôi làm việc tại văn phòng. Nếu đang đi học, bạn có thể nói I'm a student."
+    },
+    {
+      "text": "I like listening to **music**.",
+      "note": "Tôi thích nghe nhạc. I like + động từ đuôi -ing để nói về sở thích."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l001-name",
+      "frontEn": "You meet someone new. Say your name.",
+      "back": "Hi, my name is Alex.",
+      "hintVi": "Chào và giới thiệu tên."
+    },
+    {
+      "key": "l001-greeting",
+      "frontEn": "Greet someone you meet for the first time.",
+      "back": "Nice to meet you.",
+      "hintVi": "Nói rằng bạn rất vui được gặp họ."
+    },
+    {
+      "key": "l001-location",
+      "frontEn": "Tell someone where you live.",
+      "back": "I live in Vietnam.",
+      "hintVi": "Nói nơi bạn đang sống."
+    },
+    {
+      "key": "l001-work-study",
+      "frontEn": "Tell someone what you do.",
+      "back": "I work in an office.",
+      "hintVi": "Giới thiệu công việc hoặc việc học. Nếu đang đi học, có thể nói I'm a student."
+    },
+    {
+      "key": "l001-hobby",
+      "frontEn": "Tell someone what you like doing.",
+      "back": "I like listening to music.",
+      "hintVi": "Nói về sở thích."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me about yourself.",
+    "context": "Bạn gặp một người nước ngoài lần đầu tiên. Hãy tự giới thiệu bằng 4–6 câu. Thay thông tin mẫu bằng thông tin của bạn nếu muốn. Nếu đi học, có thể nói I'm a student. Nếu muốn giới thiệu công ty, có thể dùng I work for {{company}}. Nếu chưa có thông tin công ty hoặc không muốn chia sẻ, dùng câu mẫu I work in an office hoặc nói về việc học, hoạt động hằng ngày.",
+    "steps": [
+      {
+        "name": "Greeting & name",
+        "sample": "Hi, my name is Alex. Nice to meet you.",
+        "keywords": [
+          "Hello",
+          "Name",
+          "Meet"
+        ]
+      },
+      {
+        "name": "Where you live",
+        "sample": "I live in Vietnam.",
+        "keywords": [
+          "Live",
+          "Place"
+        ]
+      },
+      {
+        "name": "Work or study",
+        "sample": "I work in an office.",
+        "keywords": [
+          "Work",
+          "Study"
+        ]
+      },
+      {
+        "name": "Free time",
+        "sample": "I like listening to music.",
+        "keywords": [
+          "Like",
+          "Hobby"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friendly person meeting a Vietnamese English learner for the first time. Use simple English suitable for a beginner with some basic knowledge. Ask these five questions one at a time:\n1. What's your name?\n2. Where do you live?\n3. Do you work or study?\n4. What do you like doing in your free time?\n5. What else do you like doing?\nRespond naturally, give the learner time to answer, and offer a short hint if they get stuck. Accept fictional or general answers if the learner prefers not to share personal information. Do not interrupt to correct mistakes. At the end, mention one thing they did well and suggest up to three important improvements, if needed, with simple examples and short Vietnamese explanations.",
+    "questions": [
+      "What's your name?",
+      "Where do you live?",
+      "Do you work or study?",
+      "What do you like doing in your free time?",
+      "What else do you like doing?"
+    ]
+  },
+  "journal": [
+    "Hôm nay bạn đã nói được những câu tiếng Anh nào?",
+    "Bạn muốn giới thiệu thêm điều gì về bản thân nhưng chưa biết cách nói?"
+  ]
+}

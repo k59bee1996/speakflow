@@ -9,6 +9,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>speakflow-api-local</UserSecretsId>
+    <!-- The Web SDK runs from the project directory. Preserve the caller's path for content commands. -->
+    <StartArguments Condition="'$(StartArguments)' == ''">--speakflow-invocation-directory &quot;$(MSBuildStartupDirectory)/.&quot;</StartArguments>
   </PropertyGroup>
 
   <ItemGroup>

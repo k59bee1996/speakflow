@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.Extensions.DependencyInjection;
@@ -32,7 +33,7 @@ public sealed class FakeAi : IAiClient
     }
 }
 
-public sealed class ApiFactory : WebApplicationFactory<Program>
+public sealed class ApiFactory(params IInterceptor[] interceptors) : WebApplicationFactory<Program>
 {
     private readonly SqliteConnection connection = new("Data Source=:memory:");
     public TestClock Clock { get; } = new();
@@ -50,7 +51,7 @@ public sealed class ApiFactory : WebApplicationFactory<Program>
         {
             services.RemoveAll<DbContextOptions<SpeakflowDbContext>>();
             services.RemoveAll<IDbContextOptionsConfiguration<SpeakflowDbContext>>();
-            services.AddDbContext<SpeakflowDbContext>(o => o.UseSqlite(connection).ReplaceService<IModelCustomizer, SqliteTestModel>());
+            services.AddDbContext<SpeakflowDbContext>(o => o.UseSqlite(connection).ReplaceService<IModelCustomizer, SqliteTestModel>().AddInterceptors(interceptors));
             services.RemoveAll<TimeProvider>();
             services.AddSingleton<TimeProvider>(Clock);
             services.RemoveAll<IAiClient>();
@@ -99,7 +100,8 @@ public sealed class SqliteTestModel(ModelCustomizerDependencies dependencies) : 
             foreach (var property in entity.GetProperties())
             {
                 property.SetDefaultValueSql(null);
-                if (property.GetColumnType() == "nvarchar(max)") property.SetColumnType("TEXT");
+                if (property.GetColumnType() is "nvarchar(max)" or "char(64)") property.SetColumnType("TEXT");
+                if (property.GetCollation() == "Latin1_General_100_BIN2") property.SetCollation("BINARY");
                 if (property.ClrType == typeof(DateTimeOffset))
                     property.SetValueConverter(new Microsoft.EntityFrameworkCore.Storage.ValueConversion.DateTimeOffsetToBinaryConverter());
                 if (property.ClrType == typeof(DateTimeOffset?))

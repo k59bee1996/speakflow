@@ -1,3 +1,5 @@
+using System.Text.Json.Serialization;
+
 namespace Speakflow.Data.Entities;
 
 public sealed class Card
@@ -17,4 +19,10 @@ public sealed class Card
     public bool IsNew { get; set; }
     public bool IsDeleted { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
+
+    [JsonIgnore] public string? FrontEn { get; set; }
+    [JsonIgnore] public string? FrontVi { get; set; }
+    [JsonIgnore] public string? SourceType { get; set; }
+    [JsonIgnore] public string? SourceKey { get; set; }
+    [JsonIgnore] public Guid? LessonId { get; set; }
 }
