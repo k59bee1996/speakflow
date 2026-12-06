@@ -1,0 +1,114 @@
+{
+  "number": 10,
+  "stage": 2,
+  "title": "My Team",
+  "goal": "Mô tả đội nhóm và cách phối hợp; chủ động hỏi lại khi cần làm rõ hoặc cần giúp đỡ.",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "I work with a small **team**.",
+      "note": "Tôi làm việc với một nhóm nhỏ. Work with + người/nhóm."
+    },
+    {
+      "text": "We usually have a **meeting** on Mondays.",
+      "note": "Chúng tôi thường họp vào thứ Hai. Have a meeting là có một cuộc họp."
+    },
+    {
+      "text": "We help each **other**.",
+      "note": "Chúng tôi giúp đỡ lẫn nhau. Each other nghĩa là lẫn nhau."
+    },
+    {
+      "text": "Could you explain that **again**?",
+      "note": "Bạn có thể giải thích lại được không? Could you…? là cách yêu cầu lịch sự."
+    },
+    {
+      "text": "I'll let you **know** after the meeting.",
+      "note": "Tôi sẽ báo lại cho bạn sau cuộc họp. Let someone know nghĩa là cho ai biết."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l010-team",
+      "frontEn": "Introduce the team you work with.",
+      "back": "I work with a small team.",
+      "hintVi": "Nói bạn làm việc với nhóm như thế nào."
+    },
+    {
+      "key": "l010-meeting",
+      "frontEn": "Say when your team usually meets.",
+      "back": "We usually have a meeting on Mondays.",
+      "hintVi": "Nói lịch họp thường xuyên."
+    },
+    {
+      "key": "l010-help",
+      "frontEn": "Describe how your teammates support one another.",
+      "back": "We help each other.",
+      "hintVi": "Nói cách mọi người hỗ trợ nhau."
+    },
+    {
+      "key": "l010-clarify",
+      "frontEn": "Ask a teammate to explain something again.",
+      "back": "Could you explain that again?",
+      "hintVi": "Hỏi lại khi chưa hiểu."
+    },
+    {
+      "key": "l010-update",
+      "frontEn": "Tell a teammate you will update them after a meeting.",
+      "back": "I'll let you know after the meeting.",
+      "hintVi": "Hẹn sẽ báo lại sau cuộc họp."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me about your team and how you work together.",
+    "context": "Bạn kể cho người mới về đội nhóm của mình. Có thể dùng nhóm bạn học, nhóm dự án hoặc nhóm tình nguyện thay vì đồng nghiệp. Ôn We often… và together từ buổi 3; tập hỏi lại khi chưa hiểu.",
+    "steps": [
+      {
+        "name": "Introduce your team",
+        "sample": "I work with a small team.",
+        "keywords": [
+          "Work with",
+          "team"
+        ]
+      },
+      {
+        "name": "Team routine",
+        "sample": "We usually have a meeting on Mondays.",
+        "keywords": [
+          "We usually",
+          "meeting"
+        ]
+      },
+      {
+        "name": "How you cooperate",
+        "sample": "We help each other.",
+        "keywords": [
+          "Help",
+          "each other"
+        ]
+      },
+      {
+        "name": "Useful team phrases",
+        "sample": "Could you explain that again? I'll let you know after the meeting.",
+        "keywords": [
+          "Explain again",
+          "let you know"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friendly teammate discussing everyday teamwork talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. Who do you work or study with?\n2. When does your team usually meet?\n3. How do you help each other?\n4. What can you say if you don't understand something?\n5. What can you say if someone needs an update after a meeting?",
+    "questions": [
+      "Who do you work or study with?",
+      "When does your team usually meet?",
+      "How do you help each other?",
+      "What can you say if you don't understand something?",
+      "What can you say if someone needs an update after a meeting?"
+    ]
+  },
+  "journal": [
+    "Bạn có thể hỏi lại bằng tiếng Anh một cách lịch sự khi chưa hiểu không?",
+    "Bạn muốn nói gì thêm về cách làm việc nhóm nhưng chưa biết cách diễn đạt?"
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "number": 5,
+  "stage": 1,
+  "title": "Food and Lifestyle",
+  "goal": "Nói về món ăn yêu thích, thói quen ăn uống và gọi món lịch sự bằng I’d like…, I’ll have… và I prefer….",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "My favorite food is chicken **rice**.",
+      "note": "Món yêu thích của tôi là cơm gà. My favorite food is… nói món yêu thích."
+    },
+    {
+      "text": "I prefer cooking at **home**.",
+      "note": "Tôi thích nấu ăn ở nhà hơn. I prefer + động từ đuôi -ing."
+    },
+    {
+      "text": "I'd like a bowl of **noodles**, please.",
+      "note": "Cho tôi một tô mì, làm ơn. I’d like… là cách gọi món lịch sự."
+    },
+    {
+      "text": "I'll have some **water**, please.",
+      "note": "Cho tôi một ít nước, làm ơn. I’ll have… cũng dùng khi chọn món hoặc đồ uống."
+    },
+    {
+      "text": "It tastes a bit **spicy**.",
+      "note": "Món này hơi cay. It tastes + tính từ, a bit nghĩa là hơi."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l005-favorite-food",
+      "frontEn": "Tell a friend your favorite food.",
+      "back": "My favorite food is chicken rice.",
+      "hintVi": "Nói món ăn yêu thích."
+    },
+    {
+      "key": "l005-preference",
+      "frontEn": "Say whether you prefer cooking or eating out.",
+      "back": "I prefer cooking at home.",
+      "hintVi": "Nói bạn thích nấu ở nhà hơn."
+    },
+    {
+      "key": "l005-order",
+      "frontEn": "Order a bowl of noodles at a restaurant.",
+      "back": "I'd like a bowl of noodles, please.",
+      "hintVi": "Gọi một tô mì lịch sự."
+    },
+    {
+      "key": "l005-drink",
+      "frontEn": "Order a drink.",
+      "back": "I'll have some water, please.",
+      "hintVi": "Gọi nước uống."
+    },
+    {
+      "key": "l005-taste",
+      "frontEn": "Describe the taste of the food.",
+      "back": "It tastes a bit spicy.",
+      "hintVi": "Nhận xét món ăn hơi cay."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me what you like to eat, then order a meal.",
+    "context": "Bạn và một người bạn chọn món ăn, sau đó bạn gọi món ở quán. Tập dùng I like…, I prefer… và I’d like… để nói sở thích và gọi món lịch sự. Có thể đổi tên món hoặc đồ uống.",
+    "steps": [
+      {
+        "name": "Food preference",
+        "sample": "My favorite food is chicken rice.",
+        "keywords": [
+          "Favorite",
+          "food"
+        ]
+      },
+      {
+        "name": "Your habit",
+        "sample": "I prefer cooking at home.",
+        "keywords": [
+          "Prefer",
+          "home"
+        ]
+      },
+      {
+        "name": "Order politely",
+        "sample": "I'd like a bowl of noodles, please. I'll have some water, please.",
+        "keywords": [
+          "Like",
+          "noodles",
+          "water"
+        ]
+      },
+      {
+        "name": "Describe the taste",
+        "sample": "It tastes a bit spicy.",
+        "keywords": [
+          "Tastes",
+          "spicy"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friend choosing lunch and then a friendly server taking a simple order talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What is your favorite food?\n2. Do you prefer cooking at home or eating out?\n3. Why do you prefer that?\n4. What would you like to eat and drink today?\n5. How does the food taste?",
+    "questions": [
+      "What is your favorite food?",
+      "Do you prefer cooking at home or eating out?",
+      "Why do you prefer that?",
+      "What would you like to eat and drink today?",
+      "How does the food taste?"
+    ]
+  },
+  "journal": [
+    "Bạn có thể gọi món và đồ uống bằng một câu lịch sự mà không nhìn mẫu không?",
+    "Bạn còn bí khi muốn gọi món hoặc nhận xét hương vị nào?"
+  ]
+}

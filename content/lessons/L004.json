@@ -1,0 +1,115 @@
+{
+  "number": 4,
+  "stage": 1,
+  "title": "Hobbies and Free Time",
+  "goal": "Chia sẻ sở thích, thời gian thực hiện và một lý do đơn giản, tái sử dụng các cụm like, usually và because.",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "In my free time, I like reading **books**.",
+      "note": "Khi rảnh, tôi thích đọc sách. In my free time mở đầu câu nói về sở thích."
+    },
+    {
+      "text": "I enjoy going for a **walk**.",
+      "note": "Tôi thích đi dạo. Enjoy + động từ đuôi -ing."
+    },
+    {
+      "text": "I usually do that on **weekends**.",
+      "note": "Tôi thường làm việc đó vào cuối tuần. On weekends nghĩa là vào các cuối tuần."
+    },
+    {
+      "text": "I like it because it helps me **relax**.",
+      "note": "Tôi thích vì nó giúp tôi thư giãn. Because dùng để giải thích lý do."
+    },
+    {
+      "text": "My favorite kind of music is **pop**.",
+      "note": "Thể loại nhạc yêu thích của tôi là nhạc pop. My favorite… is… để nói điều mình yêu thích nhất."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l004-free-time",
+      "frontEn": "Tell a friend what you like doing in your free time.",
+      "back": "In my free time, I like reading books.",
+      "hintVi": "Nói một sở thích lúc rảnh."
+    },
+    {
+      "key": "l004-enjoy",
+      "frontEn": "Say another activity you enjoy.",
+      "back": "I enjoy going for a walk.",
+      "hintVi": "Nói một hoạt động bạn thích."
+    },
+    {
+      "key": "l004-when",
+      "frontEn": "Say when you usually do your hobby.",
+      "back": "I usually do that on weekends.",
+      "hintVi": "Nói khi nào bạn thường làm hoạt động ấy."
+    },
+    {
+      "key": "l004-reason",
+      "frontEn": "Explain why you like this activity.",
+      "back": "I like it because it helps me relax.",
+      "hintVi": "Nói lý do với because."
+    },
+    {
+      "key": "l004-favorite",
+      "frontEn": "Tell someone your favorite kind of music.",
+      "back": "My favorite kind of music is pop.",
+      "hintVi": "Nói thể loại nhạc yêu thích."
+    }
+  ],
+  "talk": {
+    "prompt": "What do you enjoy doing in your free time?",
+    "context": "Bạn nói chuyện với bạn mới về những hoạt động mình thích. Dùng lại I like… từ buổi 1 và I usually… từ buổi 2; thêm lý do với because. Có thể nói về bất kỳ hoạt động đơn giản nào.",
+    "steps": [
+      {
+        "name": "Your main hobby",
+        "sample": "In my free time, I like reading books.",
+        "keywords": [
+          "Free time",
+          "like",
+          "books"
+        ]
+      },
+      {
+        "name": "Another activity",
+        "sample": "I enjoy going for a walk.",
+        "keywords": [
+          "Enjoy",
+          "walk"
+        ]
+      },
+      {
+        "name": "When you do it",
+        "sample": "I usually do that on weekends.",
+        "keywords": [
+          "Usually",
+          "weekends"
+        ]
+      },
+      {
+        "name": "Why you enjoy it",
+        "sample": "I like it because it helps me relax.",
+        "keywords": [
+          "Because",
+          "relax"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friend making casual conversation about hobbies talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What do you like doing in your free time?\n2. When do you usually do that?\n3. Do you prefer doing it alone or with a friend?\n4. Why do you like it?\n5. What kind of music or movies do you like?",
+    "questions": [
+      "What do you like doing in your free time?",
+      "When do you usually do that?",
+      "Do you prefer doing it alone or with a friend?",
+      "Why do you like it?",
+      "What kind of music or movies do you like?"
+    ]
+  },
+  "journal": [
+    "Bạn đã giải thích được lý do mình thích một hoạt động bằng because chưa?",
+    "Sở thích nào bạn muốn nói thêm nhưng còn thiếu từ hoặc cụm câu?"
+  ]
+}

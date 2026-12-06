@@ -1,0 +1,115 @@
+{
+  "number": 3,
+  "stage": 1,
+  "title": "Family and Friends",
+  "goal": "Giới thiệu một người thân hoặc bạn bè bằng câu đơn, dùng đúng he/she, is và has/have trong các câu quen thuộc.",
+  "kind": "normal",
+  "talkType": "accuracy",
+  "shadowing": [
+    {
+      "text": "I have an older **sister**.",
+      "note": "Tôi có một chị gái. I have dùng để nói về người thân."
+    },
+    {
+      "text": "She is very **kind**.",
+      "note": "Cô ấy rất tốt bụng. She is + tính từ để mô tả tính cách."
+    },
+    {
+      "text": "She has a lot of **books**.",
+      "note": "Cô ấy có nhiều sách. Dùng has với he/she, have với I/we/they."
+    },
+    {
+      "text": "We often have dinner **together**.",
+      "note": "Chúng tôi thường ăn tối cùng nhau. Together nghĩa là cùng nhau."
+    },
+    {
+      "text": "My best friend is easy to talk **to**.",
+      "note": "Bạn thân của tôi rất dễ trò chuyện cùng. Easy to talk to là một cụm tự nhiên."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l003-sister",
+      "frontEn": "Introduce a sibling.",
+      "back": "I have an older sister.",
+      "hintVi": "Nói bạn có một anh/chị/em."
+    },
+    {
+      "key": "l003-description",
+      "frontEn": "Describe what your sister is like.",
+      "back": "She is very kind.",
+      "hintVi": "Dùng một tính từ nói về tính cách."
+    },
+    {
+      "key": "l003-hobby",
+      "frontEn": "Say what your sister has a lot of.",
+      "back": "She has a lot of books.",
+      "hintVi": "Nói thứ người đó có nhiều."
+    },
+    {
+      "key": "l003-together",
+      "frontEn": "Say what you often do with her.",
+      "back": "We often have dinner together.",
+      "hintVi": "Nói một hoạt động thường làm cùng nhau."
+    },
+    {
+      "key": "l003-friend",
+      "frontEn": "Describe a friend you can talk to easily.",
+      "back": "My best friend is easy to talk to.",
+      "hintVi": "Nói người bạn thân dễ tâm sự."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me about someone close to you.",
+    "context": "Bạn kể về một người thân, bạn bè hoặc người bạn quý mến. Có thể dùng nhân vật tưởng tượng, đổi he thành she và thay thông tin cho phù hợp. Ưu tiên các câu ngắn, chú ý he/she is và he/she has.",
+    "steps": [
+      {
+        "name": "Introduce someone",
+        "sample": "I have an older sister.",
+        "keywords": [
+          "Have",
+          "person"
+        ]
+      },
+      {
+        "name": "Describe them",
+        "sample": "She is very kind.",
+        "keywords": [
+          "She is",
+          "kind"
+        ]
+      },
+      {
+        "name": "Add a detail",
+        "sample": "She has a lot of books.",
+        "keywords": [
+          "She has",
+          "books"
+        ]
+      },
+      {
+        "name": "Shared activity",
+        "sample": "We often have dinner together.",
+        "keywords": [
+          "We",
+          "often",
+          "together"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friendly neighbor getting to know the learner talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Pay special attention to he/she is and he/she has versus I/we have. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. Who is someone close to you?\n2. What is he or she like?\n3. What does that person like doing?\n4. What do you usually do together?\n5. Why do you like spending time with that person?",
+    "questions": [
+      "Who is someone close to you?",
+      "What is he or she like?",
+      "What does that person like doing?",
+      "What do you usually do together?",
+      "Why do you like spending time with that person?"
+    ]
+  },
+  "journal": [
+    "Hôm nay bạn có dùng đúng he/she is và he/she has trong câu nói không?",
+    "Bạn muốn mô tả đặc điểm hoặc hoạt động nào của người thân nhưng chưa biết cách nói?"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "number": 7,
+  "stage": 1,
+  "title": "Review & Social Challenge",
+  "goal": "Ôn lại ngôn ngữ buổi 1–6 và tự giới thiệu, chia sẻ thói quen, sở thích và cuối tuần trong tình huống gặp bạn mới.",
+  "kind": "review",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "Hi, my **name** is Alex.",
+      "note": "Ôn buổi 1: chào và giới thiệu tên. Đổi tên nếu muốn."
+    },
+    {
+      "text": "I usually get up at **seven**.",
+      "note": "Ôn buổi 2: I usually… diễn tả thói quen."
+    },
+    {
+      "text": "We often have dinner **together**.",
+      "note": "Ôn buổi 3: together nghĩa là cùng nhau."
+    },
+    {
+      "text": "I like it because it helps me **relax**.",
+      "note": "Ôn buổi 4: nói lý do bằng because sau khi đã nêu sở thích."
+    },
+    {
+      "text": "I went to the park on **Saturday**.",
+      "note": "Ôn buổi 6: went dùng khi kể việc đã xảy ra."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l007-name",
+      "frontEn": "Meet a new friend and say your name.",
+      "back": "Hi, my name is Alex.",
+      "hintVi": "Bắt đầu cuộc trò chuyện bằng lời chào."
+    },
+    {
+      "key": "l007-routine",
+      "frontEn": "Tell a new friend about your morning routine.",
+      "back": "I usually get up at seven.",
+      "hintVi": "Nói thói quen buổi sáng."
+    },
+    {
+      "key": "l007-together",
+      "frontEn": "Describe an activity you do with someone close to you.",
+      "back": "We often have dinner together.",
+      "hintVi": "Nói hoạt động chung với người thân hoặc bạn bè."
+    },
+    {
+      "key": "l007-hobby",
+      "frontEn": "Explain why you enjoy your hobby.",
+      "back": "I like it because it helps me relax.",
+      "hintVi": "Giải thích vì sao bạn thích sở thích đó."
+    },
+    {
+      "key": "l007-weekend",
+      "frontEn": "Tell your new friend one thing you did last weekend.",
+      "back": "I went to the park on Saturday.",
+      "hintVi": "Kể một việc cuối tuần trước."
+    },
+    {
+      "key": "l007-food",
+      "frontEn": "Tell a new friend whether you prefer cooking or eating out.",
+      "back": "I prefer cooking at home.",
+      "hintVi": "Ôn buổi 5: nói sở thích ăn uống."
+    }
+  ],
+  "talk": {
+    "prompt": "Meet a new friend and have a short conversation.",
+    "context": "Ôn nhanh buổi 1–6 bằng shadowing và thẻ. Sau đó tưởng tượng bạn gặp một người bạn mới. Giới thiệu bản thân, nói về một ngày thường, sở thích hoặc ăn uống, rồi kể một việc đã làm cuối tuần. Chỉ nhìn từ khóa khi cần; có thể thêm câu hỏi cho bạn mới. Thử nói liên tục khoảng một phút nếu thấy vừa sức, không bắt buộc đạt thời lượng.",
+    "steps": [
+      {
+        "name": "Say hello and introduce yourself",
+        "sample": "Hi, my name is Alex. I live in Vietnam. Nice to meet you.",
+        "keywords": [
+          "Name",
+          "live",
+          "meet"
+        ]
+      },
+      {
+        "name": "Talk about your daily life",
+        "sample": "I usually get up at seven. We often have dinner together.",
+        "keywords": [
+          "Usually",
+          "often",
+          "together"
+        ]
+      },
+      {
+        "name": "Share interests and preferences",
+        "sample": "I like reading books because it helps me relax. I prefer cooking at home.",
+        "keywords": [
+          "Like",
+          "because",
+          "prefer"
+        ]
+      },
+      {
+        "name": "Tell a past event and ask a question",
+        "sample": "I went to the park on Saturday. What did you do last weekend?",
+        "keywords": [
+          "Went",
+          "Saturday",
+          "question"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friendly new acquaintance in a casual social setting talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. Can you tell me a little about yourself?\n2. What is a typical day like for you?\n3. Who do you like spending time with?\n4. What do you like to eat or do in your free time?\n5. What did you do last weekend?",
+    "questions": [
+      "Can you tell me a little about yourself?",
+      "What is a typical day like for you?",
+      "Who do you like spending time with?",
+      "What do you like to eat or do in your free time?",
+      "What did you do last weekend?"
+    ]
+  },
+  "journal": [
+    "Bạn đã tự nối được những mẫu câu nào từ sáu buổi trước trong một cuộc trò chuyện?",
+    "Tình huống hoặc cụm câu nào bạn muốn luyện lại trước khi sang chủ đề công việc?"
+  ]
+}

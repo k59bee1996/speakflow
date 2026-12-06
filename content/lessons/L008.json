@@ -1,0 +1,114 @@
+{
+  "number": 8,
+  "stage": 2,
+  "title": "My Job and Company",
+  "goal": "Giới thiệu nghề nghiệp hoặc việc học, nơi làm việc, lĩnh vực và kinh nghiệm bằng các câu ngắn, phù hợp cả khi chưa đi làm.",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "I work as an **accountant**.",
+      "note": "Tôi làm kế toán. I work as + nghề nghiệp, thường có a/an."
+    },
+    {
+      "text": "I work for a small **company**.",
+      "note": "Tôi làm việc cho một công ty nhỏ. Work for nói nơi/tổ chức mình làm việc."
+    },
+    {
+      "text": "I work in **finance**.",
+      "note": "Tôi làm trong lĩnh vực tài chính. Work in + lĩnh vực hoặc môi trường làm việc."
+    },
+    {
+      "text": "I have three years of **experience**.",
+      "note": "Tôi có ba năm kinh nghiệm. I have… years of experience."
+    },
+    {
+      "text": "I'm a **student**.",
+      "note": "Tôi là sinh viên/học sinh. Có thể dùng câu này thay phần giới thiệu công việc."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l008-role",
+      "frontEn": "Tell a new colleague what you do.",
+      "back": "I work as an accountant.",
+      "hintVi": "Giới thiệu nghề nghiệp; dùng a/an phù hợp."
+    },
+    {
+      "key": "l008-company",
+      "frontEn": "Describe the company you work for without naming it.",
+      "back": "I work for a small company.",
+      "hintVi": "Giới thiệu công ty một cách chung chung."
+    },
+    {
+      "key": "l008-area",
+      "frontEn": "Tell someone what field you work in.",
+      "back": "I work in finance.",
+      "hintVi": "Nói lĩnh vực làm việc hoặc học tập."
+    },
+    {
+      "key": "l008-years",
+      "frontEn": "Say how many years of experience you have.",
+      "back": "I have three years of experience.",
+      "hintVi": "Nói số năm kinh nghiệm; có thể nói I’m new to this field."
+    },
+    {
+      "key": "l008-student",
+      "frontEn": "Introduce yourself if you are studying.",
+      "back": "I'm a student.",
+      "hintVi": "Giới thiệu nếu bạn đang đi học."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me about your work or study.",
+    "context": "Bạn gặp đồng nghiệp mới hoặc một người bạn hỏi bạn làm gì. Câu mẫu là ví dụ; nếu chưa đi làm, hãy nói I’m a student hoặc I’m looking for a job. Có thể tự nguyện dùng I work as {{role}}, I work for {{company}} hoặc I work in {{area}}; thay bằng ví dụ như an accountant, a small company hoặc finance nếu chưa có thông tin. Khi thay nghề nghiệp vào mẫu, dùng a/an nếu cần (ví dụ an accountant). Không cần tiết lộ tên công ty thật. Nếu chưa có kinh nghiệm, ở bước cuối có thể nói I’m new to this field. Nếu muốn nói số năm, mẫu tùy chọn là I have {{years}} years of experience.",
+    "steps": [
+      {
+        "name": "Introduce your role",
+        "sample": "I work as an accountant.",
+        "keywords": [
+          "Work as",
+          "role"
+        ]
+      },
+      {
+        "name": "Your company or school",
+        "sample": "I work for a small company.",
+        "keywords": [
+          "Work for",
+          "company"
+        ]
+      },
+      {
+        "name": "Your field",
+        "sample": "I work in finance.",
+        "keywords": [
+          "Work in",
+          "field"
+        ]
+      },
+      {
+        "name": "Experience or study",
+        "sample": "I have three years of experience.",
+        "keywords": [
+          "Experience",
+          "student"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a new colleague making friendly introductions talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What do you do?\n2. Where do you work or study?\n3. What field are you in or interested in?\n4. How long have you worked or studied in that field?\n5. What do you like about your work or studies?",
+    "questions": [
+      "What do you do?",
+      "Where do you work or study?",
+      "What field are you in or interested in?",
+      "How long have you worked or studied in that field?",
+      "What do you like about your work or studies?"
+    ]
+  },
+  "journal": [
+    "Bạn đã giới thiệu được nghề nghiệp hoặc việc học và lĩnh vực của mình chưa?",
+    "Bạn còn bí cụm nào khi giới thiệu công việc hoặc trường học?"
+  ]
+}
