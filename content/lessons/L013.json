@@ -1,0 +1,116 @@
+{
+  "number": 13,
+  "stage": 2,
+  "title": "Experience and Future Goals",
+  "goal": "Chia sẻ một trải nghiệm trước đây, điều đã làm được và một mục tiêu sắp tới bằng câu đơn giản.",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "I've worked in customer service for two **years**.",
+      "note": "Tôi đã làm trong lĩnh vực chăm sóc khách hàng được hai năm. I’ve worked… for… nói kinh nghiệm kéo dài đến hiện tại."
+    },
+    {
+      "text": "Last year, I helped with a small **project**.",
+      "note": "Năm ngoái tôi đã hỗ trợ một dự án nhỏ. Last year đi với quá khứ đơn."
+    },
+    {
+      "text": "We finished the project on **time**.",
+      "note": "Chúng tôi đã hoàn thành dự án đúng hạn. Finish on time là hoàn thành đúng hạn."
+    },
+    {
+      "text": "I want to improve my **English**.",
+      "note": "Tôi muốn cải thiện tiếng Anh. Want to + động từ nguyên mẫu."
+    },
+    {
+      "text": "My goal is to speak more **confidently**.",
+      "note": "Mục tiêu của tôi là nói tự tin hơn. My goal is to + động từ."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l013-experience",
+      "frontEn": "Tell someone about an area you have worked in.",
+      "back": "I've worked in customer service for two years.",
+      "hintVi": "Nói lĩnh vực và thời gian kinh nghiệm; có thể nói về việc học."
+    },
+    {
+      "key": "l013-past",
+      "frontEn": "Describe a project you helped with last year.",
+      "back": "Last year, I helped with a small project.",
+      "hintVi": "Kể trải nghiệm hoặc dự án trước đây."
+    },
+    {
+      "key": "l013-result",
+      "frontEn": "Say one result you achieved with your team.",
+      "back": "We finished the project on time.",
+      "hintVi": "Nói một kết quả đã đạt được."
+    },
+    {
+      "key": "l013-plan",
+      "frontEn": "Tell someone what you want to improve.",
+      "back": "I want to improve my English.",
+      "hintVi": "Nêu điều bạn muốn cải thiện."
+    },
+    {
+      "key": "l013-goal",
+      "frontEn": "Describe your English-learning goal.",
+      "back": "My goal is to speak more confidently.",
+      "hintVi": "Nêu mục tiêu cụ thể."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me about your experience and a future goal.",
+    "context": "Bạn nói chuyện với đồng nghiệp về kinh nghiệm và kế hoạch. Nếu chưa đi làm, dùng một dự án học tập hoặc trải nghiệm cá nhân. Mẫu tùy chọn khi có thông tin: I previously worked in {{previous}} (lĩnh vực trước đây), One result was {{result}} (cụm danh từ hoặc V-ing mô tả kết quả, ví dụ finishing on time), My goal is to {{goal}} (cụm động từ nguyên mẫu không có to, ví dụ speak more confidently). Nếu chưa có dữ liệu hoặc không muốn chia sẻ, dùng các câu mẫu nguyên vẹn và thay đổi tùy ý.",
+    "steps": [
+      {
+        "name": "Experience",
+        "sample": "I've worked in customer service for two years.",
+        "keywords": [
+          "Worked",
+          "years"
+        ]
+      },
+      {
+        "name": "A past project",
+        "sample": "Last year, I helped with a small project.",
+        "keywords": [
+          "Last year",
+          "helped",
+          "project"
+        ]
+      },
+      {
+        "name": "A result",
+        "sample": "We finished the project on time.",
+        "keywords": [
+          "Finished",
+          "on time"
+        ]
+      },
+      {
+        "name": "Future goals",
+        "sample": "I want to improve my English. My goal is to speak more confidently.",
+        "keywords": [
+          "Want to",
+          "goal",
+          "confidently"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friendly colleague or classmate talking about experience and plans talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What work, study or other experience do you have?\n2. What is one project or activity you did in the past?\n3. What was one good result?\n4. What skill do you want to improve?\n5. What is your goal for the next few months?",
+    "questions": [
+      "What work, study or other experience do you have?",
+      "What is one project or activity you did in the past?",
+      "What was one good result?",
+      "What skill do you want to improve?",
+      "What is your goal for the next few months?"
+    ]
+  },
+  "journal": [
+    "Bạn có thể kể một trải nghiệm và nêu một mục tiêu tương lai trong cùng bài nói không?",
+    "Bạn còn thiếu cụm từ nào để mô tả kinh nghiệm hoặc kết quả mình đạt được?"
+  ]
+}

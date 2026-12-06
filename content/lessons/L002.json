@@ -1,0 +1,117 @@
+{
+  "number": 2,
+  "stage": 1,
+  "title": "Daily Routine",
+  "goal": "Mô tả một ngày điển hình bằng các cụm thời gian và từ nối đơn giản như usually, then và after.",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "I usually get up at **seven**.",
+      "note": "Tôi thường thức dậy lúc 7 giờ. I usually + động từ; at + giờ."
+    },
+    {
+      "text": "Then I have **breakfast**.",
+      "note": "Sau đó tôi ăn sáng. Then dùng để nối hai hoạt động."
+    },
+    {
+      "text": "It takes me about twenty **minutes** to get to work.",
+      "note": "Tôi mất khoảng 20 phút để đi làm. It takes me… to… nói thời gian cần để làm việc gì."
+    },
+    {
+      "text": "I often have lunch at **noon**.",
+      "note": "Tôi thường ăn trưa lúc 12 giờ. Often nghĩa là thường xuyên; at noon là vào buổi trưa."
+    },
+    {
+      "text": "I like to relax after **dinner**.",
+      "note": "Tôi thích thư giãn sau bữa tối. After + hoạt động hoặc sự kiện."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l002-wake-up",
+      "frontEn": "Tell a friend what time you usually get up.",
+      "back": "I usually get up at seven.",
+      "hintVi": "Nói giờ bạn thường thức dậy."
+    },
+    {
+      "key": "l002-breakfast",
+      "frontEn": "Say what you do after getting up.",
+      "back": "Then I have breakfast.",
+      "hintVi": "Nói hoạt động sau khi thức dậy."
+    },
+    {
+      "key": "l002-commute",
+      "frontEn": "Say how long it takes you to get to work.",
+      "back": "It takes me about twenty minutes to get to work.",
+      "hintVi": "Nói thời gian đi làm; có thể đổi thành đi học."
+    },
+    {
+      "key": "l002-lunch",
+      "frontEn": "Tell someone when you often have lunch.",
+      "back": "I often have lunch at noon.",
+      "hintVi": "Nói giờ ăn trưa thường ngày."
+    },
+    {
+      "key": "l002-evening",
+      "frontEn": "Tell someone what you like doing after dinner.",
+      "back": "I like to relax after dinner.",
+      "hintVi": "Nói hoạt động giúp bạn thư giãn buổi tối."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me about a typical day.",
+    "context": "Bạn và một người bạn mới đang nói về sinh hoạt hằng ngày. Kể 4–6 câu theo trình tự sáng, trưa, chiều, tối. Có thể thay giờ giấc và hoạt động; nếu không đi làm, nói về việc học hoặc việc ở nhà. Ôn lại I live… hoặc I work… từ buổi 1.",
+    "steps": [
+      {
+        "name": "Morning",
+        "sample": "I usually get up at seven. Then I have breakfast.",
+        "keywords": [
+          "Usually",
+          "get up",
+          "breakfast"
+        ]
+      },
+      {
+        "name": "Daytime",
+        "sample": "It takes me about twenty minutes to get to work.",
+        "keywords": [
+          "Time",
+          "work",
+          "study"
+        ]
+      },
+      {
+        "name": "Lunch",
+        "sample": "I often have lunch at noon.",
+        "keywords": [
+          "Often",
+          "lunch",
+          "time"
+        ]
+      },
+      {
+        "name": "Evening",
+        "sample": "I like to relax after dinner.",
+        "keywords": [
+          "After dinner",
+          "relax"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a new friend interested in the learner's daily routine talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What time do you usually get up?\n2. What do you do after breakfast?\n3. How long does it take you to get to work or school?\n4. When do you usually have lunch?\n5. What do you like doing in the evening?",
+    "questions": [
+      "What time do you usually get up?",
+      "What do you do after breakfast?",
+      "How long does it take you to get to work or school?",
+      "When do you usually have lunch?",
+      "What do you like doing in the evening?"
+    ]
+  },
+  "journal": [
+    "Bạn có kể được một ngày của mình theo trình tự mà không đọc từng câu không?",
+    "Hoạt động nào trong ngày bạn chưa biết nói bằng tiếng Anh?"
+  ]
+}

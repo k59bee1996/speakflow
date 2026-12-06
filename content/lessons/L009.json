@@ -1,0 +1,116 @@
+{
+  "number": 9,
+  "stage": 2,
+  "title": "Roles and Responsibilities",
+  "goal": "Nêu những việc thường làm và trách nhiệm chính; dùng đúng dạng động từ sau usually và responsible for.",
+  "kind": "normal",
+  "talkType": "accuracy",
+  "shadowing": [
+    {
+      "text": "I usually check my **emails** in the morning.",
+      "note": "Tôi thường kiểm tra email vào buổi sáng. Usually đứng trước động từ thường."
+    },
+    {
+      "text": "I'm responsible for preparing **reports**.",
+      "note": "Tôi phụ trách chuẩn bị báo cáo. Sau responsible for dùng danh từ hoặc động từ đuôi -ing."
+    },
+    {
+      "text": "I help my **colleagues** when they need me.",
+      "note": "Tôi giúp đồng nghiệp khi họ cần tôi. Help + người."
+    },
+    {
+      "text": "I need to finish my **tasks** on time.",
+      "note": "Tôi cần hoàn thành nhiệm vụ đúng giờ. Need to + động từ; on time là đúng hạn/đúng giờ."
+    },
+    {
+      "text": "I review my work at the end of the **day**.",
+      "note": "Tôi xem lại công việc cuối ngày. At the end of the day là vào cuối ngày."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l009-usually",
+      "frontEn": "Describe how you start your working day.",
+      "back": "I usually check my emails in the morning.",
+      "hintVi": "Nói việc thường làm vào buổi sáng."
+    },
+    {
+      "key": "l009-responsible",
+      "frontEn": "Describe one of your main responsibilities.",
+      "back": "I'm responsible for preparing reports.",
+      "hintVi": "Nói nhiệm vụ chính bằng responsible for."
+    },
+    {
+      "key": "l009-help",
+      "frontEn": "Explain how you support other people at work.",
+      "back": "I help my colleagues when they need me.",
+      "hintVi": "Nói cách bạn hỗ trợ đồng nghiệp hoặc bạn học."
+    },
+    {
+      "key": "l009-need",
+      "frontEn": "Say something you need to finish on time.",
+      "back": "I need to finish my tasks on time.",
+      "hintVi": "Nói việc cần hoàn thành đúng hạn."
+    },
+    {
+      "key": "l009-end",
+      "frontEn": "Say what you do at the end of the working day.",
+      "back": "I review my work at the end of the day.",
+      "hintVi": "Nói việc làm cuối ngày."
+    }
+  ],
+  "talk": {
+    "prompt": "What do you usually do at work or school?",
+    "context": "Bạn giới thiệu những nhiệm vụ quen thuộc cho người mới. Dùng ví dụ công việc chung như kiểm tra email, làm báo cáo hoặc giúp người khác; nếu đang học, đổi sang bài tập và công việc nhóm. Chú ý I usually + động từ nguyên mẫu, I’m responsible for + danh từ hoặc V-ing.",
+    "steps": [
+      {
+        "name": "Start of day",
+        "sample": "I usually check my emails in the morning.",
+        "keywords": [
+          "Usually",
+          "emails",
+          "morning"
+        ]
+      },
+      {
+        "name": "Main responsibility",
+        "sample": "I'm responsible for preparing reports.",
+        "keywords": [
+          "Responsible for",
+          "reports"
+        ]
+      },
+      {
+        "name": "Support others",
+        "sample": "I help my colleagues when they need me.",
+        "keywords": [
+          "Help",
+          "colleagues"
+        ]
+      },
+      {
+        "name": "Finish the day",
+        "sample": "I need to finish my tasks on time. I review my work at the end of the day.",
+        "keywords": [
+          "Need to",
+          "on time",
+          "review"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a new teammate asking what the learner normally does talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Pay special attention to usually + base verb, need to + base verb, and responsible for + noun or verb-ing. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What do you usually do first at work or school?\n2. What are you responsible for?\n3. How do you help other people?\n4. What do you need to finish today?\n5. What do you do at the end of the day?",
+    "questions": [
+      "What do you usually do first at work or school?",
+      "What are you responsible for?",
+      "How do you help other people?",
+      "What do you need to finish today?",
+      "What do you do at the end of the day?"
+    ]
+  },
+  "journal": [
+    "Bạn đã dùng đúng responsible for + danh từ hoặc V-ing trong một câu của mình chưa?",
+    "Nhiệm vụ nào bạn làm thường xuyên nhưng chưa biết cách mô tả bằng tiếng Anh?"
+  ]
+}

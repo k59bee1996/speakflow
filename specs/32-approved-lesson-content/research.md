@@ -1,0 +1,8 @@
+# Resolved execution choices
+
+- **Decision**: Deliver the exact approved archive bytes. **Rationale**: Hoàng's recorded approval binds all 15 files to SHA-256 `0d2c5bb32ee22c1b1d5ebdb6c0ff0007d0c2cfe15f4117bf1adf6c125b7c35e3`. **Alternative rejected**: Editing, formatting or reauthoring would change the reviewed package.
+- **Decision**: Use #7's existing Release DLL from the #32 working directory for local content validation. **Rationale**: The validator is not in the #32 base; building or editing #7 is forbidden. The DLL dispatches the existing `validate-content` command against #32's real content root. **Alternative rejected**: Reimplementing the validator or treating old package probes as current directory evidence. The original exact command remains a later integration check.
+- **Decision**: Keep runtime models, contracts and database behavior unchanged. **Rationale**: This is content delivery under the existing README/#7 contract. **Alternative rejected**: Backend/frontend/CI changes or a new schema would exceed #32's approved scope.
+- **Decision**: Add one content-local `.gitattributes` containing `-text` rules for exactly the 15 approved filenames. **Rationale**: The repository has no existing attributes file and `core.autocrlf=true`; clean Git blob equality alone does not prevent later Windows checkout from smudging LF to CRLF. **Alternative rejected**: Shared Git configuration changes or broad JSON rules. Verify with isolated temporary object/index storage under ignored `.work/32/` without staging the real index.
+
+No unresolved technical design questions or external research are needed. Publication and catalog acceptance are pending execution gates, not unknown design choices.

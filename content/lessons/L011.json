@@ -1,0 +1,117 @@
+{
+  "number": 11,
+  "stage": 2,
+  "title": "My Current Project",
+  "goal": "Cập nhật ngắn gọn về việc đang làm, mục tiêu, tiến độ và bước tiếp theo bằng các câu nối đơn giản.",
+  "kind": "normal",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "I'm working on a **report**.",
+      "note": "Tôi đang làm một báo cáo. I’m working on… diễn tả việc đang thực hiện."
+    },
+    {
+      "text": "Our goal is to finish it this **week**.",
+      "note": "Mục tiêu của chúng tôi là hoàn thành nó tuần này. Our goal is to + động từ."
+    },
+    {
+      "text": "I finished the first part **yesterday**.",
+      "note": "Tôi đã hoàn thành phần đầu hôm qua. Finished là quá khứ của finish."
+    },
+    {
+      "text": "Now I'm checking the **details**.",
+      "note": "Bây giờ tôi đang kiểm tra các chi tiết. I’m checking… là việc đang diễn ra."
+    },
+    {
+      "text": "We need to send it by **Friday**.",
+      "note": "Chúng tôi cần gửi trước hoặc chậm nhất vào thứ Sáu. By Friday chỉ hạn cuối."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l011-current",
+      "frontEn": "Tell someone what you are working on now.",
+      "back": "I'm working on a report.",
+      "hintVi": "Nói việc hoặc dự án hiện tại."
+    },
+    {
+      "key": "l011-goal",
+      "frontEn": "Explain when your team hopes to finish the work.",
+      "back": "Our goal is to finish it this week.",
+      "hintVi": "Nêu mục tiêu thời hạn."
+    },
+    {
+      "key": "l011-done",
+      "frontEn": "Give an update on something you completed yesterday.",
+      "back": "I finished the first part yesterday.",
+      "hintVi": "Nói phần việc đã hoàn thành."
+    },
+    {
+      "key": "l011-now",
+      "frontEn": "Say what you are doing next or right now.",
+      "back": "Now I'm checking the details.",
+      "hintVi": "Nói việc đang làm ngay lúc này."
+    },
+    {
+      "key": "l011-next",
+      "frontEn": "Say when your team needs to send the work.",
+      "back": "We need to send it by Friday.",
+      "hintVi": "Nói bước tiếp theo và thời hạn."
+    }
+  ],
+  "talk": {
+    "prompt": "Give me a short update on what you are working on.",
+    "context": "Đồng nghiệp hoặc bạn học hỏi bạn đang làm gì. Chọn một dự án thật hoặc một việc tưởng tượng như làm báo cáo, chuẩn bị bài thuyết trình. Có thể dùng I’m working on {{project}} nếu có thông tin; nếu không, dùng a report như trong mẫu. Mô tả mục tiêu, việc đã xong và bước tiếp theo.",
+    "steps": [
+      {
+        "name": "What you are doing",
+        "sample": "I'm working on a report.",
+        "keywords": [
+          "Working on",
+          "report"
+        ]
+      },
+      {
+        "name": "Goal",
+        "sample": "Our goal is to finish it this week.",
+        "keywords": [
+          "Goal",
+          "finish",
+          "week"
+        ]
+      },
+      {
+        "name": "Progress",
+        "sample": "I finished the first part yesterday. Now I'm checking the details.",
+        "keywords": [
+          "Finished",
+          "yesterday",
+          "now"
+        ]
+      },
+      {
+        "name": "Next step",
+        "sample": "We need to send it by Friday.",
+        "keywords": [
+          "Need to",
+          "send",
+          "Friday"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a colleague asking for a short, friendly project update talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What are you working on right now?\n2. What is the goal of the project or task?\n3. What did you finish recently?\n4. What are you doing now?\n5. What do you need to do next, and by when?",
+    "questions": [
+      "What are you working on right now?",
+      "What is the goal of the project or task?",
+      "What did you finish recently?",
+      "What are you doing now?",
+      "What do you need to do next, and by when?"
+    ]
+  },
+  "journal": [
+    "Bạn có phân biệt được việc đã làm và việc đang làm khi báo cáo tiến độ không?",
+    "Bạn còn thiếu cụm câu nào để cập nhật tiến độ một việc thực tế?"
+  ]
+}

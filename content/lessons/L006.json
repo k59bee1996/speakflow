@@ -1,0 +1,117 @@
+{
+  "number": 6,
+  "stage": 1,
+  "title": "My Weekend",
+  "goal": "Kể lại cuối tuần vừa qua bằng 4–6 câu, dùng đúng một số động từ quá khứ thông dụng và từ nối.",
+  "kind": "normal",
+  "talkType": "accuracy",
+  "shadowing": [
+    {
+      "text": "I went to the park on **Saturday**.",
+      "note": "Tôi đã đến công viên vào thứ Bảy. Went là quá khứ của go."
+    },
+    {
+      "text": "I had lunch with a **friend**.",
+      "note": "Tôi đã ăn trưa với một người bạn. Had là quá khứ của have."
+    },
+    {
+      "text": "I spent some time with my **family**.",
+      "note": "Tôi đã dành thời gian cho gia đình. Spent là quá khứ của spend."
+    },
+    {
+      "text": "Then I watched a **movie**.",
+      "note": "Sau đó tôi đã xem một bộ phim. Watched là quá khứ của watch; then nối sự việc."
+    },
+    {
+      "text": "On Sunday, I stayed at **home**.",
+      "note": "Vào Chủ nhật, tôi đã ở nhà. Stayed là quá khứ của stay."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l006-went",
+      "frontEn": "Tell someone where you went on Saturday.",
+      "back": "I went to the park on Saturday.",
+      "hintVi": "Nói nơi bạn đã đến."
+    },
+    {
+      "key": "l006-had",
+      "frontEn": "Say who you had lunch with.",
+      "back": "I had lunch with a friend.",
+      "hintVi": "Nói bạn đã ăn trưa cùng ai."
+    },
+    {
+      "key": "l006-spent",
+      "frontEn": "Describe how you spent some of your weekend.",
+      "back": "I spent some time with my family.",
+      "hintVi": "Nói bạn dành thời gian cho ai."
+    },
+    {
+      "key": "l006-watched",
+      "frontEn": "Say what you did next.",
+      "back": "Then I watched a movie.",
+      "hintVi": "Kể hoạt động tiếp theo."
+    },
+    {
+      "key": "l006-stayed",
+      "frontEn": "Tell someone what you did on Sunday.",
+      "back": "On Sunday, I stayed at home.",
+      "hintVi": "Nói hoạt động vào Chủ nhật."
+    }
+  ],
+  "talk": {
+    "prompt": "Tell me about your last weekend.",
+    "context": "Hôm nay là đầu tuần và một người bạn hỏi bạn đã làm gì cuối tuần trước. Dùng các động từ quá khứ went, had, spent, watched và stayed. Nói một vài hoạt động thật hoặc tưởng tượng theo thứ tự.",
+    "steps": [
+      {
+        "name": "Saturday morning",
+        "sample": "I went to the park on Saturday.",
+        "keywords": [
+          "Saturday",
+          "went",
+          "park"
+        ]
+      },
+      {
+        "name": "Lunch",
+        "sample": "I had lunch with a friend.",
+        "keywords": [
+          "Had lunch",
+          "friend"
+        ]
+      },
+      {
+        "name": "Other activities",
+        "sample": "I spent some time with my family. Then I watched a movie.",
+        "keywords": [
+          "Spent",
+          "then",
+          "watched"
+        ]
+      },
+      {
+        "name": "Sunday",
+        "sample": "On Sunday, I stayed at home.",
+        "keywords": [
+          "Sunday",
+          "stayed",
+          "home"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a friend asking about the learner's weekend talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Pay special attention to simple past forms went, had, spent, watched and stayed for completed weekend activities. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What did you do last Saturday?\n2. Who did you have lunch with?\n3. Did you watch anything last weekend?\n4. What did you do on Sunday?\n5. Did you enjoy your weekend? Why?",
+    "questions": [
+      "What did you do last Saturday?",
+      "Who did you have lunch with?",
+      "Did you watch anything last weekend?",
+      "What did you do on Sunday?",
+      "Did you enjoy your weekend? Why?"
+    ]
+  },
+  "journal": [
+    "Bạn đã dùng được những động từ quá khứ nào khi kể cuối tuần?",
+    "Có hoạt động nào bạn muốn kể nhưng chưa biết cách chuyển động từ sang quá khứ không?"
+  ]
+}

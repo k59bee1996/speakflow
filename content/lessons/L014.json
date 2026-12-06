@@ -1,0 +1,122 @@
+{
+  "number": 14,
+  "stage": 2,
+  "title": "Review & Workplace Challenge",
+  "goal": "Ôn buổi 8–13 và vận dụng ngôn ngữ chặng 1 để giới thiệu, cập nhật công việc và trao đổi vấn đề trong hội thoại với người mới.",
+  "kind": "review",
+  "talkType": "fluency",
+  "shadowing": [
+    {
+      "text": "I work for a small **company**.",
+      "note": "Ôn buổi 8: work for + công ty/tổ chức. Có thể thay bằng thông tin chung hoặc nói về việc học."
+    },
+    {
+      "text": "I'm responsible for preparing **reports**.",
+      "note": "Ôn buổi 9: responsible for + danh từ hoặc V-ing."
+    },
+    {
+      "text": "We help each **other**.",
+      "note": "Ôn buổi 10: each other nghĩa là lẫn nhau."
+    },
+    {
+      "text": "I'm working on a **report**.",
+      "note": "Ôn buổi 11: I’m working on… dùng khi cập nhật việc đang làm."
+    },
+    {
+      "text": "We could ask the team for **help**.",
+      "note": "Ôn buổi 12: could + động từ để đề xuất giải pháp."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l014-job",
+      "frontEn": "Introduce the place where you work or study.",
+      "back": "I work for a small company.",
+      "hintVi": "Nói nơi làm việc hoặc học tập."
+    },
+    {
+      "key": "l014-role",
+      "frontEn": "Explain one of your responsibilities.",
+      "back": "I'm responsible for preparing reports.",
+      "hintVi": "Nói một nhiệm vụ chính."
+    },
+    {
+      "key": "l014-team",
+      "frontEn": "Describe how your team supports one another.",
+      "back": "We help each other.",
+      "hintVi": "Nói cách mọi người hỗ trợ nhau."
+    },
+    {
+      "key": "l014-project",
+      "frontEn": "Give a short update on your current task.",
+      "back": "I'm working on a report.",
+      "hintVi": "Nói việc đang thực hiện."
+    },
+    {
+      "key": "l014-solution",
+      "frontEn": "Suggest a solution to a work problem.",
+      "back": "We could ask the team for help.",
+      "hintVi": "Nêu giải pháp với could."
+    },
+    {
+      "key": "l014-goal",
+      "frontEn": "Tell a colleague one goal you have for your English.",
+      "back": "My goal is to speak more confidently.",
+      "hintVi": "Ôn buổi 13: nêu mục tiêu bằng My goal is to…"
+    }
+  ],
+  "talk": {
+    "prompt": "Meet a new colleague and discuss your work.",
+    "context": "Ôn nhanh buổi 8–13, đồng thời dùng lại lời chào và thói quen từ buổi 1–2. Bạn gặp một đồng nghiệp mới, giới thiệu bản thân, mô tả nhiệm vụ hoặc việc học, báo cáo một việc đang làm và giải thích vấn đề kèm giải pháp. Có thể chọn tình huống học tập hoặc dự án tưởng tượng. Thử nối các ý thành bài nói ngắn với từ khóa, rồi tự trao đổi; thời lượng 1–2 phút chỉ là gợi ý nếu vừa sức.",
+    "steps": [
+      {
+        "name": "Introduce yourself and your work",
+        "sample": "Hi, nice to meet you. I work for a small company.",
+        "keywords": [
+          "Hello",
+          "work",
+          "company"
+        ]
+      },
+      {
+        "name": "Describe your role and team",
+        "sample": "I'm responsible for preparing reports. We help each other.",
+        "keywords": [
+          "Responsible",
+          "team"
+        ]
+      },
+      {
+        "name": "Give an update",
+        "sample": "I'm working on a report. I finished the first part yesterday.",
+        "keywords": [
+          "Working on",
+          "finished"
+        ]
+      },
+      {
+        "name": "Explain a problem and next step",
+        "sample": "The problem is that we don't have enough information. We could ask the team for help. My goal is to finish it this week.",
+        "keywords": [
+          "Problem",
+          "could",
+          "goal"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a new colleague having a friendly first conversation and discussing a work update talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Prioritize the meaning of the answer and confidence over grammatical perfection. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. Can you introduce yourself and tell me what you do?\n2. What are your main responsibilities, and who do you work with?\n3. What are you working on at the moment?\n4. What problem are you facing, and what could you do about it?\n5. What is one goal you want to achieve next?",
+    "questions": [
+      "Can you introduce yourself and tell me what you do?",
+      "What are your main responsibilities, and who do you work with?",
+      "What are you working on at the moment?",
+      "What problem are you facing, and what could you do about it?",
+      "What is one goal you want to achieve next?"
+    ]
+  },
+  "journal": [
+    "So với buổi 8, bạn đã tự nói được những thông tin công việc nào với ít gợi ý hơn?",
+    "Cụm câu hoặc tình huống công việc nào bạn muốn tiếp tục luyện sau chặng 2?"
+  ]
+}

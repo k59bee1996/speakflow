@@ -1,0 +1,116 @@
+{
+  "number": 12,
+  "stage": 2,
+  "title": "Problems and Solutions",
+  "goal": "Nêu một vấn đề đơn giản, ảnh hưởng của nó, đề xuất giải pháp và yêu cầu giúp đỡ bằng câu rõ ràng, lịch sự.",
+  "kind": "normal",
+  "talkType": "accuracy",
+  "shadowing": [
+    {
+      "text": "The problem is that we don't have enough **information**.",
+      "note": "Vấn đề là chúng ta không có đủ thông tin. The problem is that… để nêu vấn đề."
+    },
+    {
+      "text": "We need more time because the report isn't **ready**.",
+      "note": "Chúng ta cần thêm thời gian vì báo cáo chưa sẵn sàng. Because nối lý do."
+    },
+    {
+      "text": "We could ask the team for **help**.",
+      "note": "Chúng ta có thể nhờ nhóm giúp. Could + động từ nguyên mẫu là cách đề xuất nhẹ nhàng."
+    },
+    {
+      "text": "Could you send me the missing **details**?",
+      "note": "Bạn có thể gửi tôi những thông tin còn thiếu không? Could you…? là yêu cầu lịch sự."
+    },
+    {
+      "text": "Let's check the report **again** tomorrow.",
+      "note": "Ngày mai mình kiểm tra lại báo cáo nhé. Let’s + động từ nguyên mẫu dùng để đề nghị cùng làm."
+    }
+  ],
+  "cards": [
+    {
+      "key": "l012-problem",
+      "frontEn": "Explain the problem with your report.",
+      "back": "The problem is that we don't have enough information.",
+      "hintVi": "Nêu vấn đề thiếu thông tin."
+    },
+    {
+      "key": "l012-impact",
+      "frontEn": "Explain why the work needs more time.",
+      "back": "We need more time because the report isn't ready.",
+      "hintVi": "Nói ảnh hưởng và lý do."
+    },
+    {
+      "key": "l012-suggest",
+      "frontEn": "Suggest asking others for help.",
+      "back": "We could ask the team for help.",
+      "hintVi": "Đề xuất một giải pháp với could."
+    },
+    {
+      "key": "l012-request",
+      "frontEn": "Ask a teammate for missing information.",
+      "back": "Could you send me the missing details?",
+      "hintVi": "Yêu cầu gửi thông tin còn thiếu."
+    },
+    {
+      "key": "l012-next",
+      "frontEn": "Agree on a next step with a colleague.",
+      "back": "Let's check the report again tomorrow.",
+      "hintVi": "Đề nghị cùng làm bước tiếp theo."
+    }
+  ],
+  "talk": {
+    "prompt": "Explain a problem and suggest a solution.",
+    "context": "Bạn đang làm một báo cáo nhưng thiếu thông tin. Mô tả tình huống, đề xuất cách xử lý, rồi thống nhất bước tiếp theo. Có thể đổi sang vấn đề học tập hoặc sinh hoạt. Chú ý could/need to + động từ nguyên mẫu; dùng because để nêu lý do.",
+    "steps": [
+      {
+        "name": "State the problem",
+        "sample": "The problem is that we don't have enough information.",
+        "keywords": [
+          "Problem",
+          "information"
+        ]
+      },
+      {
+        "name": "Explain the impact",
+        "sample": "We need more time because the report isn't ready.",
+        "keywords": [
+          "More time",
+          "because"
+        ]
+      },
+      {
+        "name": "Suggest a solution",
+        "sample": "We could ask the team for help.",
+        "keywords": [
+          "Could",
+          "ask",
+          "help"
+        ]
+      },
+      {
+        "name": "Agree on action",
+        "sample": "Could you send me the missing details? Let's check the report again tomorrow.",
+        "keywords": [
+          "Could you",
+          "details",
+          "tomorrow"
+        ]
+      }
+    ]
+  },
+  "qa": {
+    "prompt": "Act as a helpful teammate discussing a small everyday work or study problem talking with a Vietnamese learner of English who has only a little basic English. Use short, natural English. Ask the five lesson questions below in order, one at a time; wait for the learner to finish answering before continuing. Respond briefly and naturally. If the learner is stuck, offer a short sentence starter or a simple example. Accept relevant answers that differ from the models, including fictional or general answers if the learner prefers not to share personal information. Pay special attention to could + base verb, Could you + base verb and Let's + base verb; use because for a clear reason. Do not interrupt to correct mistakes. At the end, mention one thing the learner did well and give up to three important improvements if needed, with simple English examples and brief Vietnamese explanations.\n1. What problem are you having with the report or task?\n2. Why is it a problem?\n3. What could you do to fix it?\n4. What could you ask your teammate to do?\n5. What will you do next?",
+    "questions": [
+      "What problem are you having with the report or task?",
+      "Why is it a problem?",
+      "What could you do to fix it?",
+      "What could you ask your teammate to do?",
+      "What will you do next?"
+    ]
+  },
+  "journal": [
+    "Bạn đã dùng được could hoặc let’s để đề xuất cách xử lý vấn đề chưa?",
+    "Bạn còn bí khi muốn giải thích lý do hoặc nhờ người khác hỗ trợ điều gì?"
+  ]
+}
