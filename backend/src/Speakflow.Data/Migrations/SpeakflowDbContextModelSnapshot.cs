@@ -286,6 +286,12 @@ namespace Speakflow.Data.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
 
+                    b.Property<string>("FrontEn")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FrontVi")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("IntervalDays")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -304,6 +310,9 @@ namespace Speakflow.Data.Migrations
                         .HasColumnType("int")
                         .HasDefaultValue(0);
 
+                    b.Property<Guid?>("LessonId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("Note")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
@@ -318,6 +327,15 @@ namespace Speakflow.Data.Migrations
                     b.Property<string>("SeedKey")
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("SourceKey")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<string>("SourceType")
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
                     b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
@@ -328,10 +346,17 @@ namespace Speakflow.Data.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("LessonId");
+
                     b.HasIndex("UserId", "SeedKey")
                         .IsUnique()
                         .HasDatabaseName("UX_Cards_UserId_SeedKey")
                         .HasFilter("[SeedKey] IS NOT NULL");
+
+                    b.HasIndex("UserId", "SourceKey")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Cards_UserId_SourceKey")
+                        .HasFilter("[SourceKey] IS NOT NULL");
 
                     b.HasIndex("UserId", "IsNew", "Due")
                         .HasDatabaseName("IX_Cards_UserId_IsNew_Due");
@@ -341,6 +366,66 @@ namespace Speakflow.Data.Migrations
                             t.HasCheckConstraint("CK_Cards_Back_Length", "LEN([Back]) <= 500");
 
                             t.HasCheckConstraint("CK_Cards_Front_Length", "LEN([Front]) <= 500");
+
+                            t.HasCheckConstraint("CK_Cards_SourceType", "[SourceType] IS NULL OR ([SourceType] COLLATE Latin1_General_100_BIN2 IN ('lesson', 'note', 'manual') AND DATALENGTH([SourceType]) = 2 * LEN([SourceType]))");
+                        });
+                });
+
+            modelBuilder.Entity("Speakflow.Data.Entities.Lesson", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("ContentHash")
+                        .IsRequired()
+                        .HasColumnType("char(64)");
+
+                    b.Property<string>("ContentJson")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ContentVersion")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Kind")
+                        .IsRequired()
+                        .HasMaxLength(6)
+                        .HasColumnType("nvarchar(6)");
+
+                    b.Property<int>("Number")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StageNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TalkType")
+                        .IsRequired()
+                        .HasMaxLength(8)
+                        .HasColumnType("nvarchar(8)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Number")
+                        .IsUnique()
+                        .HasDatabaseName("UX_Lessons_Number");
+
+                    b.HasIndex("StageNumber");
+
+                    b.ToTable("Lessons", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Lessons_ContentJson", "ISJSON([ContentJson]) = 1");
+
+                            t.HasCheckConstraint("CK_Lessons_ContentVersion", "[ContentVersion] > 0");
+
+                            t.HasCheckConstraint("CK_Lessons_Kind", "[Kind] COLLATE Latin1_General_100_BIN2 IN ('normal', 'review')");
+
+                            t.HasCheckConstraint("CK_Lessons_Number", "[Number] BETWEEN 1 AND 84");
+
+                            t.HasCheckConstraint("CK_Lessons_TalkType", "[TalkType] COLLATE Latin1_General_100_BIN2 IN ('fluency', 'accuracy') AND DATALENGTH([TalkType]) = 2 * LEN([TalkType])");
                         });
                 });
 
@@ -472,6 +557,49 @@ namespace Speakflow.Data.Migrations
                         });
                 });
 
+            modelBuilder.Entity("Speakflow.Data.Entities.Stage", b =>
+                {
+                    b.Property<int>("Number")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Goal")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Number");
+
+                    b.ToTable("Stages", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Stages_Number", "[Number] BETWEEN 1 AND 12");
+                        });
+                });
+
+            modelBuilder.Entity("Speakflow.Data.Entities.UserFact", b =>
+                {
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Key")
+                        .HasMaxLength(32)
+                        .HasColumnType("nvarchar(32)")
+                        .UseCollation("Latin1_General_100_BIN2");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "Key");
+
+                    b.ToTable("UserFacts", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_UserFacts_Key", "LEN([Key]) > 0");
+                        });
+                });
+
             modelBuilder.Entity("Speakflow.Data.Entities.UserSession", b =>
                 {
                     b.Property<Guid>("Id")
@@ -553,10 +681,24 @@ namespace Speakflow.Data.Migrations
 
             modelBuilder.Entity("Speakflow.Data.Entities.Card", b =>
                 {
+                    b.HasOne("Speakflow.Data.Entities.Lesson", null)
+                        .WithMany()
+                        .HasForeignKey("LessonId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.HasOne("Speakflow.Data.Entities.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Speakflow.Data.Entities.Lesson", b =>
+                {
+                    b.HasOne("Speakflow.Data.Entities.Stage", null)
+                        .WithMany()
+                        .HasForeignKey("StageNumber")
+                        .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
                 });
 
@@ -586,6 +728,15 @@ namespace Speakflow.Data.Migrations
                         .OnDelete(DeleteBehavior.NoAction)
                         .IsRequired();
 
+                    b.HasOne("Speakflow.Data.Entities.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Speakflow.Data.Entities.UserFact", b =>
+                {
                     b.HasOne("Speakflow.Data.Entities.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
