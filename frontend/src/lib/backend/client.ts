@@ -1,3 +1,4 @@
+import type { CatalogLesson, LessonPractice, LessonProgress } from "@/lib/backend/lessons";
 import type { Card, Note, Profile } from "@/lib/types";
 import { todayISO } from "@/lib/dates";
 
@@ -20,6 +21,12 @@ async function request<T>(path: string, method = "GET", body?: unknown): Promise
   return response.status === 204 ? undefined as T : response.json() as Promise<T>;
 }
 export const api = {
+  lessons: () => request<CatalogLesson[]>("v1/lessons"),
+  lessonProgress: () => request<LessonProgress>("v1/lessons/progress"),
+  practiceLesson: (number: number) => request<LessonPractice>(`v1/lessons/${number}/practice`),
+  recordLessonPart: (number: number, part: number) =>
+    request<LessonProgress>(`v1/lessons/${number}/parts/${part}`, "PUT"),
+  completeLesson: (number: number) => request<LessonProgress>(`v1/lessons/${number}/completion`, "PUT"),
   login: (email: string, password: string) => request<{ user_id: string; email: string }>("auth/login", "POST", { email, password }),
   session: () => request<{ user_id: string; email: string }>("auth/session"),
   logout: () => request<void>("auth/logout", "POST"),

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "reviewed_files": [
+    "backend/src/Speakflow.Api/Features/LessonEndpoints.cs",
+    "backend/src/Speakflow.Api/Features/LessonProgress.cs",
+    "backend/src/Speakflow.Api/Speakflow.Api.csproj",
+    "backend/tests/Speakflow.Tests/AisoApprovedCriteriaTests.cs",
+    "backend/tests/Speakflow.Tests/LessonProgressTests.cs",
+    "frontend/src/app/api/backend/[...path]/route.ts",
+    "frontend/src/app/lessons/[number]/page.tsx",
+    "frontend/src/components/LessonPracticeView.tsx",
+    "frontend/src/components/TodayView.tsx",
+    "frontend/src/components/ui/SessionHeader.tsx",
+    "frontend/src/lib/backend/client.ts",
+    "frontend/src/lib/backend/lessons.ts",
+    "specs/8-lesson-progress/checklists/requirements.md",
+    "specs/8-lesson-progress/contracts/progress.md",
+    "specs/8-lesson-progress/data-model.md",
+    "specs/8-lesson-progress/plan.md",
+    "specs/8-lesson-progress/quickstart.md",
+    "specs/8-lesson-progress/research.md",
+    "specs/8-lesson-progress/spec.md",
+    "specs/8-lesson-progress/tasks.md"
+  ],
+  "unresolved_findings": []
+}
