@@ -6,7 +6,8 @@ async function forward(request: NextRequest, context: { params: Promise<{ path: 
   if (!["GET", "HEAD"].includes(request.method) && request.headers.get("origin") !== request.nextUrl.origin)
     return Response.json({ detail: "Yêu cầu không hợp lệ." }, { status: 403 });
   const path = (await context.params).path.join("/");
-  if (!/^(auth\/(login|logout|session)|profile|data|cards(\/queue|\/[a-f0-9-]+(\/grade)?)?|notes(\/[a-f0-9-]+(\/(suggest|options|cards))?)?)$/.test(path))
+  if (!/^v1\/lessons(?:\/(?:progress|[1-9][0-9]*\/(?:practice|completion|parts\/[1-5])))?$/.test(path) &&
+      !/^(auth\/(login|logout|session)|profile|data|cards(\/queue|\/[a-f0-9-]+(\/grade)?)?|notes(\/[a-f0-9-]+(\/(suggest|options|cards))?)?)$/.test(path))
     return Response.json({ detail: "Không tìm thấy dữ liệu." }, { status: 404 });
   try {
     const response = await backendRequest(path + request.nextUrl.search, request.headers.get("cookie") ?? "", {
